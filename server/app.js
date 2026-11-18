@@ -1,3 +1,4 @@
+
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
@@ -24,16 +25,16 @@ const adminRoutes = require("./routes/adminRoutes");
 const app = express();
 
 /* =========================================================
-   CORS
+   CORS CONFIGURATION
 ========================================================= */
 
-const allowedOrigins = [
+// Local development origins
+const localOrigins = [
   "http://localhost:5173",
   "http://localhost:5174",
   "http://localhost:5175",
   "http://localhost:5176",
   "http://localhost:5177",
-
   "http://127.0.0.1:5173",
   "http://127.0.0.1:5174",
   "http://127.0.0.1:5175",
@@ -41,20 +42,32 @@ const allowedOrigins = [
   "http://127.0.0.1:5177",
 ];
 
+// Production frontend URL from Render environment variables.
+// Multiple comma-separated URLs are also supported.
+const productionOrigins = (process.env.CLIENT_URL || "")
+  .split(",")
+  .map((url) => url.trim().replace(/\/+$/, ""))
+  .filter(Boolean);
+
+const allowedOrigins = [
+  ...localOrigins,
+  ...productionOrigins,
+];
+
 app.use(
   cors({
     origin: function (origin, callback) {
-      // Allow Postman / server-to-server requests
+      // Allow Postman and server-to-server requests
       if (!origin) {
         return callback(null, true);
       }
 
-      // Allow known localhost frontend ports
+      // Allow configured frontend origins
       if (allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
 
-      // Also allow any localhost/127.0.0.1 development port
+      // Allow localhost development ports
       if (
         /^http:\/\/localhost:\d+$/.test(origin) ||
         /^http:\/\/127\.0\.0\.1:\d+$/.test(origin)
@@ -69,7 +82,14 @@ app.use(
 
     credentials: true,
 
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    methods: [
+      "GET",
+      "POST",
+      "PUT",
+      "PATCH",
+      "DELETE",
+      "OPTIONS",
+    ],
 
     allowedHeaders: [
       "Origin",
@@ -103,7 +123,11 @@ app.use(express.urlencoded({ extended: true }));
 ========================================================= */
 
 app.use(
-  morgan(process.env.NODE_ENV === "production" ? "combined" : "dev")
+  morgan(
+    process.env.NODE_ENV === "production"
+      ? "combined"
+      : "dev"
+  )
 );
 
 /* =========================================================
@@ -128,28 +152,20 @@ app.get("/api/health", (req, res) => {
 });
 
 /* =========================================================
-   ROUTES
+   API ROUTES
 ========================================================= */
 
 app.use("/api/auth", authRoutes);
-
 app.use("/api/documents", documentRoutes);
-
 app.use("/api", chatRoutes);
-
 app.use("/api/ai", aiRoutes);
-
 app.use("/api/search", searchRoutes);
-
 app.use("/api/compare", comparisonRoutes);
-
 app.use("/api/study", studyRoutes);
-
 app.use("/api/notifications", notificationRoutes);
-
 app.use("/api/admin", adminRoutes);
 
-// Sharing: /api/shared and /api/documents/:id/shares
+// Sharing routes
 app.use("/api", sharingRoutes);
 
 /* =========================================================
@@ -157,7 +173,6 @@ app.use("/api", sharingRoutes);
 ========================================================= */
 
 app.use(notFoundHandler);
-
 app.use(errorHandler);
 
 module.exports = app;
