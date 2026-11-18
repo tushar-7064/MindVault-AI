@@ -1,0 +1,490 @@
+/* ==========================================================================
+   DOCUMENT PAGE POINTS (POINT-WISE READER BREAKDOWN)
+   Deep dark modern executive styling matching MindVault AI theme
+   ========================================================================== */
+
+.doc-points-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   TOOLBAR & CONTROLS
+   -------------------------------------------------------------------------- */
+.doc-points-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 12px 18px;
+  background: rgba(15, 25, 45, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+.doc-points-toolbar__left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.doc-points-stat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  background: rgba(99, 102, 241, 0.12);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #c7d2fe;
+}
+
+.doc-points-stat-icon {
+  font-size: 14px;
+}
+
+.doc-points-stat-badge strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Search Box */
+.doc-points-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 260px;
+  flex: 1;
+  max-width: 380px;
+}
+
+.doc-points-search-icon {
+  position: absolute;
+  left: 12px;
+  font-size: 13px;
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.doc-points-search-input {
+  width: 100%;
+  padding: 7px 32px 7px 34px;
+  background: rgba(10, 18, 32, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 8px;
+  font-size: 13px;
+  color: #f1f5f9;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.doc-points-search-input:focus {
+  border-color: #818cf8;
+  background: rgba(15, 27, 48, 0.95);
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+.doc-points-search-clear {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.doc-points-search-clear:hover {
+  color: #fff;
+}
+
+/* Right Controls (View Toggle & Copy All) */
+.doc-points-toolbar__right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.doc-points-views {
+  display: flex;
+  align-items: center;
+  background: rgba(10, 18, 32, 0.9);
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.doc-view-btn {
+  background: transparent;
+  border: none;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #94a3b8;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.doc-view-btn:hover {
+  color: #e2e8f0;
+}
+
+.doc-view-btn.active {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
+}
+
+.doc-copy-all-btn {
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #cbd5e1;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.doc-copy-all-btn:hover {
+  background: rgba(148, 163, 184, 0.2);
+  color: #fff;
+  border-color: rgba(148, 163, 184, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   POINT-WISE CARDS LIST
+   -------------------------------------------------------------------------- */
+.doc-points-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.doc-point-card {
+  background: rgba(13, 24, 44, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.doc-point-card:hover {
+  border-color: rgba(129, 140, 248, 0.4);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* Card Header */
+.doc-point-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: rgba(18, 32, 58, 0.65);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.doc-point-card__title-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.doc-point-number-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.35), rgba(79, 70, 229, 0.45));
+  border: 1px solid rgba(129, 140, 248, 0.4);
+  color: #e0e7ff;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.doc-point-icon {
+  font-size: 16px;
+}
+
+.doc-point-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: -0.2px;
+}
+
+.doc-point-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.doc-point-count-pill {
+  font-size: 11px;
+  color: #94a3b8;
+  background: rgba(10, 18, 32, 0.6);
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.doc-point-action-btn {
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: #cbd5e1;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.doc-point-action-btn:hover {
+  background: rgba(148, 163, 184, 0.2);
+  color: #fff;
+}
+
+.doc-point-action-btn--ai {
+  background: rgba(99, 102, 241, 0.15);
+  border-color: rgba(99, 102, 241, 0.35);
+  color: #a5b4fc;
+}
+
+.doc-point-action-btn--ai:hover {
+  background: rgba(99, 102, 241, 0.28);
+  color: #fff;
+}
+
+/* Card Body */
+.doc-point-card__body {
+  padding: 16px 20px;
+  color: #e2e8f0;
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.doc-point-items-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.doc-point-item-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 4px 0;
+}
+
+/* Key-Value pill */
+.doc-point-kv {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.doc-point-kv__label {
+  display: inline-block;
+  padding: 2px 10px;
+  background: rgba(30, 58, 95, 0.45);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: #7dd3fc;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 12px;
+  min-width: 140px;
+  flex-shrink: 0;
+}
+
+.doc-point-kv__value {
+  color: #e2e8f0;
+  flex: 1;
+  font-size: 13.5px;
+}
+
+/* Bullet item */
+.doc-point-bullet {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+}
+
+.doc-point-bullet-dot {
+  color: #818cf8;
+  font-size: 18px;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+.doc-point-bullet-text {
+  color: #e2e8f0;
+  flex: 1;
+}
+
+.doc-point-single-text {
+  color: #e2e8f0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Clickable links (URLs, emails, phones) */
+.doc-point-link {
+  color: #38bdf8;
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  word-break: break-all;
+  transition: all 0.2s ease;
+}
+
+.doc-point-link:hover {
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.doc-link-arrow {
+  font-size: 11px;
+}
+
+.doc-point-link--email {
+  color: #c084fc;
+  background: rgba(192, 132, 252, 0.08);
+  border-color: rgba(192, 132, 252, 0.2);
+}
+
+.doc-point-link--email:hover {
+  color: #e9d5ff;
+}
+
+.doc-point-link--phone {
+  color: #34d399;
+  background: rgba(52, 211, 153, 0.08);
+  border-color: rgba(52, 211, 153, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+   TAB 2: CLEAN DOCUMENT VIEW
+   -------------------------------------------------------------------------- */
+.doc-clean-view {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 10px;
+}
+
+.doc-clean-section {
+  background: rgba(12, 22, 40, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 10px;
+  padding: 18px 22px;
+}
+
+.doc-clean-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.doc-clean-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: #818cf8;
+}
+
+.doc-clean-icon {
+  font-size: 16px;
+}
+
+.doc-clean-heading h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #f1f5f9;
+}
+
+.doc-clean-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.doc-clean-line {
+  color: #cbd5e1;
+}
+
+/* --------------------------------------------------------------------------
+   TAB 3: RAW EXTRACTED TEXT VIEW
+   -------------------------------------------------------------------------- */
+.doc-raw-view {
+  background: #060d19;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.doc-raw-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.doc-raw-pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: 'Fira Code', 'Consolas', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #94a3b8;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+/* Empty State */
+.doc-points-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: #94a3b8;
+  text-align: center;
+  gap: 10px;
+}
+

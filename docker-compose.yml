@@ -1,0 +1,55 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: ankane/pgvector:latest
+    container_name: mindvault-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mindvault
+      POSTGRES_PASSWORD: mindvault
+      POSTGRES_DB: mindvault
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U mindvault']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  server:
+    build:
+      context: ./server
+    container_name: mindvault-server
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - '5000:5000'
+    env_file:
+      - ./server/.env
+    environment:
+      DATABASE_URL: postgresql://mindvault:mindvault@postgres:5432/mindvault
+      # Ollama runs on the host; reach it from the container.
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    command: sh -c "npm run migrate && npm start"
+
+  client:
+    build:
+      context: ./client
+    container_name: mindvault-client
+    restart: unless-stopped
+    depends_on:
+      - server
+    ports:
+      - '5173:5173'
+    env_file:
+      - ./client/.env
+
+volumes:
+  pgdata:

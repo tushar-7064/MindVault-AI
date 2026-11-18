@@ -1,0 +1,218 @@
+.processing-card {
+  margin-top: 10px;
+
+  padding: 12px 14px;
+
+  background: #08192e;
+
+  border: 1px solid rgba(100, 155, 200, 0.2);
+
+  border-radius: 10px;
+}
+
+.processing-header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 12px;
+}
+
+.processing-header h3 {
+  margin: 0;
+
+  color: #dce7f3;
+
+  font-size: 13px;
+
+  font-weight: 500;
+}
+
+.processing-header span {
+  padding: 3px 7px;
+
+  border-radius: 10px;
+
+  background: rgba(22, 201, 165, 0.1);
+
+  color: #1bc8a3;
+
+  font-size: 8px;
+}
+
+.processing-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 12px;
+}
+
+.stat-box {
+  min-height: 75px;
+
+  border-right: 1px solid rgba(100, 155, 200, 0.12);
+
+  padding-right: 12px;
+}
+
+.stat-box:last-child {
+  border-right: none;
+}
+
+.stat-heading {
+  display: flex;
+
+  align-items: flex-start;
+
+  justify-content: space-between;
+}
+
+.stat-heading div {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.stat-heading span {
+  color: #6f8198;
+
+  font-size: 9px;
+}
+
+.stat-heading strong {
+  color: #b9c8d8;
+
+  font-size: 10px;
+
+  font-weight: 500;
+}
+
+.stat-heading svg {
+  color: #2189d8;
+
+  font-size: 13px;
+}
+
+.success {
+  color: #18c9a2 !important;
+}
+
+.mini-bars {
+  height: 30px;
+
+  margin-top: 8px;
+
+  display: flex;
+
+  align-items: flex-end;
+
+  gap: 4px;
+}
+
+.mini-bars i {
+  width: 12px;
+
+  background: #2189d8;
+
+  border-radius: 2px 2px 0 0;
+}
+
+.mini-bars i:nth-child(1) {
+  height: 35%;
+}
+
+.mini-bars i:nth-child(2) {
+  height: 55%;
+}
+
+.mini-bars i:nth-child(3) {
+  height: 40%;
+}
+
+.mini-bars i:nth-child(4) {
+  height: 70%;
+}
+
+.mini-bars i:nth-child(5) {
+  height: 58%;
+}
+
+.mini-bars i:nth-child(6) {
+  height: 80%;
+}
+
+.mini-bars i:nth-child(7) {
+  height: 70%;
+}
+
+.mini-bars i:nth-child(8) {
+  height: 92%;
+}
+
+.wave-line {
+  height: 30px;
+
+  margin-top: 9px;
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+.wave-line::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  top: 50%;
+
+  height: 25px;
+
+  border-top: 2px solid #2189d8;
+
+  border-radius: 50%;
+
+  transform: rotate(-4deg);
+}
+
+.progress {
+  height: 5px;
+
+  margin-top: 15px;
+
+  background: #122b42;
+
+  border-radius: 10px;
+
+  overflow: hidden;
+}
+
+.progress span {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  background: #19c7a2;
+}
+
+.stat-box small {
+  display: block;
+
+  margin-top: 5px;
+
+  color: #60758b;
+
+  font-size: 8px;
+}
+
+.second::after {
+  border-color: #22b89e;
+}

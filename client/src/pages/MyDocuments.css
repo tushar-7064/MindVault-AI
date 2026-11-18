@@ -1,0 +1,956 @@
+/* =========================================================
+   MINDVAULT AI — MY DOCUMENTS
+   Complete responsive dark dashboard stylesheet
+   ========================================================= */
+
+/* ---------- Main Page ---------- */
+
+.my-documents-page {
+  --md-bg: #070d1d;
+  --md-surface: #0c1730;
+  --md-surface-light: #101f3d;
+  --md-surface-hover: #142747;
+  --md-border: #213252;
+  --md-text: #f1f5ff;
+  --md-muted: #91a1bf;
+  --md-purple: #8155ff;
+  --md-blue: #397cff;
+  --md-green: #42d6a0;
+  --md-orange: #f4b95f;
+  --md-red: #ff8296;
+
+  width: 100%;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 32px;
+  box-sizing: border-box;
+  color: var(--md-text);
+  background:
+    radial-gradient(
+      ellipse at 5% 0%,
+      rgba(111, 75, 255, 0.13),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 95% 8%,
+      rgba(42, 113, 255, 0.09),
+      transparent 32%
+    ),
+    var(--md-bg);
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-size: 14px;
+}
+
+.my-documents-page *,
+.my-documents-page *::before,
+.my-documents-page *::after {
+  box-sizing: border-box;
+}
+
+.my-documents-page button,
+.my-documents-page input,
+.my-documents-page select {
+  font: inherit;
+}
+
+.my-documents-page button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.my-documents-page button:focus-visible,
+.my-documents-page input:focus-visible,
+.my-documents-page select:focus-visible {
+  outline: 2px solid #a795ff;
+  outline-offset: 3px;
+}
+
+/* ---------- Page Header ---------- */
+
+.my-documents-page .documents-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.my-documents-page .documents-header > div {
+  min-width: 0;
+}
+
+.my-documents-page .documents-header h1 {
+  margin: 0;
+  color: var(--md-text);
+  font-size: clamp(27px, 3vw, 35px);
+  font-weight: 780;
+  letter-spacing: -1px;
+  line-height: 1.3;
+}
+
+.my-documents-page .documents-header p {
+  margin: 10px 0 0;
+  color: var(--md-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ---------- Upload Button ---------- */
+
+.my-documents-page .upload-document-btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 12px 19px;
+  color: #fff;
+  background: linear-gradient(120deg, #8053ff, #397cff);
+  border: 1px solid rgba(170, 148, 255, 0.38);
+  border-radius: 10px;
+  box-shadow: 0 5px 18px rgba(99, 76, 235, 0.2);
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.my-documents-page .upload-document-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 9px 24px rgba(99, 76, 235, 0.32);
+}
+
+.my-documents-page .upload-document-btn span {
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* ---------- Statistics Grid ---------- */
+
+.my-documents-page .document-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 27px;
+}
+
+.my-documents-page .stat-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+  min-height: 112px;
+  padding: 21px;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(17, 32, 62, 0.97),
+    rgba(10, 22, 45, 0.98)
+  );
+  border: 1px solid var(--md-border);
+  border-radius: 14px;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.my-documents-page .stat-card::after {
+  position: absolute;
+  top: -38px;
+  right: -38px;
+  width: 100px;
+  height: 100px;
+  content: "";
+  background: var(--stat-glow, rgba(129, 85, 255, 0.1));
+  border-radius: 50%;
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.my-documents-page .stat-card:hover {
+  transform: translateY(-3px);
+  border-color: #3b4e73;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.15);
+}
+
+.my-documents-page .stat-card:nth-child(1) {
+  --stat-glow: rgba(129, 85, 255, 0.16);
+}
+
+.my-documents-page .stat-card:nth-child(2) {
+  --stat-glow: rgba(66, 214, 160, 0.12);
+}
+
+.my-documents-page .stat-card:nth-child(3) {
+  --stat-glow: rgba(244, 185, 95, 0.12);
+}
+
+.my-documents-page .stat-card:nth-child(4) {
+  --stat-glow: rgba(57, 124, 255, 0.15);
+}
+
+.my-documents-page .stat-icon {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  color: #c2b4ff;
+  background: rgba(129, 85, 255, 0.14);
+  border: 1px solid rgba(129, 85, 255, 0.2);
+  border-radius: 12px;
+  font-size: 23px;
+}
+
+.my-documents-page .stat-card:nth-child(2) .stat-icon {
+  color: var(--md-green);
+  background: rgba(66, 214, 160, 0.1);
+  border-color: rgba(66, 214, 160, 0.2);
+}
+
+.my-documents-page .stat-card:nth-child(3) .stat-icon {
+  color: var(--md-orange);
+  background: rgba(244, 185, 95, 0.1);
+  border-color: rgba(244, 185, 95, 0.2);
+}
+
+.my-documents-page .stat-card:nth-child(4) .stat-icon {
+  color: #91b7ff;
+  background: rgba(57, 124, 255, 0.12);
+  border-color: rgba(57, 124, 255, 0.22);
+}
+
+.my-documents-page .stat-card > div:last-child {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.my-documents-page .stat-card > div:last-child span {
+  color: var(--md-muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.my-documents-page .stat-card strong {
+  color: var(--md-text);
+  font-size: clamp(21px, 2vw, 28px);
+  font-weight: 780;
+  letter-spacing: -0.6px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Toolbar ---------- */
+
+.my-documents-page .documents-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 19px;
+  padding: 17px;
+  background: rgba(12, 23, 48, 0.88);
+  border: 1px solid var(--md-border);
+  border-radius: 13px;
+}
+
+.my-documents-page .search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 220px;
+  min-width: 0;
+  height: 42px;
+  padding: 0 13px;
+  background: #071126;
+  border: 1px solid #263858;
+  border-radius: 9px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.my-documents-page .search-box:focus-within {
+  border-color: #7659e9;
+  box-shadow: 0 0 0 3px rgba(129, 85, 255, 0.1);
+}
+
+.my-documents-page .search-box > span {
+  flex-shrink: 0;
+  color: #91a5c9;
+  font-size: 15px;
+}
+
+.my-documents-page .search-box input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  color: var(--md-text);
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-size: 12px;
+}
+
+.my-documents-page .search-box input::placeholder {
+  color: #7183a5;
+}
+
+.my-documents-page .search-box input:focus-visible {
+  outline: none;
+}
+
+.my-documents-page .toolbar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+
+.my-documents-page .toolbar-controls select {
+  min-width: 115px;
+  max-width: 100%;
+  height: 42px;
+  padding: 0 29px 0 11px;
+  color: #d9e3f6;
+  background-color: #0b1832;
+  border: 1px solid #263858;
+  border-radius: 8px;
+  font-size: 11px;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.my-documents-page .toolbar-controls select:hover {
+  background-color: #112344;
+  border-color: #465b80;
+}
+
+.my-documents-page .toolbar-controls select:focus {
+  border-color: var(--md-purple);
+  outline: none;
+}
+
+.my-documents-page .toolbar-controls select option {
+  color: #edf2ff;
+  background: #0b1832;
+}
+
+/* ---------- Error Message ---------- */
+
+.my-documents-page .documents-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding: 15px 17px;
+  color: #ffabb7;
+  background: rgba(255, 77, 109, 0.08);
+  border: 1px solid rgba(255, 77, 109, 0.25);
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.my-documents-page .documents-error span {
+  overflow-wrap: anywhere;
+}
+
+.my-documents-page .documents-error button {
+  flex-shrink: 0;
+  padding: 7px 13px;
+  color: #fff;
+  background: rgba(255, 77, 109, 0.15);
+  border: 1px solid rgba(255, 77, 109, 0.35);
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.my-documents-page .documents-error button:hover {
+  background: rgba(255, 77, 109, 0.25);
+}
+
+/* ---------- Loading State ---------- */
+
+.my-documents-page .documents-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  padding: 40px 20px;
+  background: rgba(12, 23, 48, 0.65);
+  border: 1px solid var(--md-border);
+  border-radius: 14px;
+}
+
+.my-documents-page .loading-spinner {
+  width: 43px;
+  height: 43px;
+  border: 3px solid #263858;
+  border-top-color: #9474ff;
+  border-right-color: #397cff;
+  border-radius: 50%;
+  animation: md-spin 0.8s linear infinite;
+}
+
+.my-documents-page .documents-loading p {
+  margin: 17px 0 0;
+  color: var(--md-muted);
+  font-size: 12px;
+}
+
+@keyframes md-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Empty State ---------- */
+
+.my-documents-page .documents-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 310px;
+  padding: 40px 22px;
+  text-align: center;
+  background: rgba(12, 23, 48, 0.65);
+  border: 1px dashed #304365;
+  border-radius: 15px;
+}
+
+.my-documents-page .empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 74px;
+  height: 74px;
+  margin-bottom: 21px;
+  color: #c2b4ff;
+  background: rgba(129, 85, 255, 0.12);
+  border: 1px solid rgba(129, 85, 255, 0.23);
+  border-radius: 22px;
+  font-size: 34px;
+}
+
+.my-documents-page .documents-empty h2 {
+  margin: 0;
+  color: var(--md-text);
+  font-size: 21px;
+  font-weight: 750;
+}
+
+.my-documents-page .documents-empty p {
+  max-width: 430px;
+  margin: 12px 0 22px;
+  color: var(--md-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.my-documents-page .documents-empty .upload-document-btn {
+  margin-top: 3px;
+}
+
+/* ---------- Table Container ---------- */
+
+.my-documents-page .documents-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: rgba(12, 23, 48, 0.88);
+  border: 1px solid var(--md-border);
+  border-radius: 13px;
+  scrollbar-color: #354a70 #0b1730;
+  scrollbar-width: thin;
+}
+
+.my-documents-page .documents-table-wrapper::-webkit-scrollbar {
+  height: 7px;
+}
+
+.my-documents-page .documents-table-wrapper::-webkit-scrollbar-track {
+  background: #0b1730;
+}
+
+.my-documents-page .documents-table-wrapper::-webkit-scrollbar-thumb {
+  background: #354a70;
+  border-radius: 10px;
+}
+
+/* ---------- Documents Table ---------- */
+
+.my-documents-page .documents-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.my-documents-page .documents-table thead {
+  background: #101e39;
+}
+
+.my-documents-page .documents-table th {
+  padding: 16px 17px;
+  color: #93a5c7;
+  border-bottom: 1px solid var(--md-border);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.65px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.my-documents-page .documents-table td {
+  padding: 17px;
+  color: #c6d2e8;
+  border-bottom: 1px solid rgba(33, 50, 82, 0.75);
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.my-documents-page .documents-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.my-documents-page .document-row {
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.my-documents-page .document-row:hover {
+  background: rgba(49, 75, 123, 0.17);
+}
+
+.my-documents-page .document-row:hover .document-name strong {
+  color: #b9a7ff;
+}
+
+/* ---------- Document Name ---------- */
+
+.my-documents-page .document-name {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 190px;
+}
+
+.my-documents-page .file-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 45px;
+  background: #152343;
+  border: 1px solid #2b3e61;
+  border-radius: 9px;
+  font-size: 22px;
+}
+
+.my-documents-page .document-name > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.my-documents-page .document-name strong {
+  max-width: 300px;
+  color: #e8eeff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+
+.my-documents-page .document-name small {
+  color: #7487a9;
+  font-size: 10px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Category and Tags ---------- */
+
+.my-documents-page .fx-doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+}
+
+.my-documents-page .fx-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 160px;
+  padding: 4px 8px;
+  color: #bbaaff;
+  background: rgba(129, 85, 255, 0.12);
+  border: 1px solid rgba(129, 85, 255, 0.22);
+  border-radius: 5px;
+  font-size: 9px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.my-documents-page .fx-chip--tag {
+  color: #8fd9d1;
+  background: rgba(51, 180, 170, 0.08);
+  border-color: rgba(51, 180, 170, 0.19);
+}
+
+/* ---------- File Type ---------- */
+
+.my-documents-page .file-type {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 6px 8px;
+  color: #a9bcde;
+  background: #132340;
+  border: 1px solid #293e60;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+/* ---------- Status Badge ---------- */
+
+.my-documents-page .status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 10px;
+  color: #c3b2ff;
+  background: rgba(129, 85, 255, 0.1);
+  border: 1px solid rgba(129, 85, 255, 0.22);
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.my-documents-page .status-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  background: #9b80ff;
+  border-radius: 50%;
+}
+
+.my-documents-page .status-ready {
+  color: #73e6ba;
+  background: rgba(66, 214, 160, 0.08);
+  border-color: rgba(66, 214, 160, 0.2);
+}
+
+.my-documents-page .status-ready .status-dot {
+  background: #42d6a0;
+  box-shadow: 0 0 7px rgba(66, 214, 160, 0.35);
+}
+
+.my-documents-page .status-processing,
+.my-documents-page .status-pending,
+.my-documents-page .status-uploading {
+  color: #ffd18a;
+  background: rgba(244, 185, 95, 0.08);
+  border-color: rgba(244, 185, 95, 0.2);
+}
+
+.my-documents-page .status-processing .status-dot,
+.my-documents-page .status-pending .status-dot,
+.my-documents-page .status-uploading .status-dot {
+  background: #f4b95f;
+  animation: md-pulse 1.5s ease-in-out infinite;
+}
+
+.my-documents-page .status-failed {
+  color: #ff9baa;
+  background: rgba(255, 95, 120, 0.08);
+  border-color: rgba(255, 95, 120, 0.2);
+}
+
+.my-documents-page .status-failed .status-dot {
+  background: #ff8296;
+}
+
+@keyframes md-pulse {
+  50% {
+    opacity: 0.35;
+    box-shadow: 0 0 8px rgba(244, 185, 95, 0.45);
+  }
+}
+
+/* ---------- Delete Button ---------- */
+
+.my-documents-page .delete-document-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  color: #ff9baa;
+  background: rgba(255, 95, 120, 0.08);
+  border: 1px solid rgba(255, 95, 120, 0.18);
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.my-documents-page .delete-document-btn:hover:not(:disabled) {
+  color: #fff;
+  background: rgba(255, 70, 100, 0.2);
+  border-color: rgba(255, 95, 120, 0.45);
+  transform: translateY(-1px);
+}
+
+.my-documents-page .delete-document-btn:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.my-documents-page .retry-document-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 35px;
+  padding: 0 10px;
+  color: #ffd18a;
+  background: rgba(244, 185, 95, 0.12);
+  border: 1px solid rgba(244, 185, 95, 0.28);
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.my-documents-page .retry-document-btn:hover:not(:disabled) {
+  color: #fff;
+  background: rgba(244, 185, 95, 0.25);
+  border-color: rgba(244, 185, 95, 0.55);
+  transform: translateY(-1px);
+}
+
+.my-documents-page .retry-document-btn:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+/* ---------- Footer ---------- */
+
+.my-documents-page .documents-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 15px;
+  padding: 13px 4px;
+  color: #8295b7;
+  font-size: 11px;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1100px) {
+  .my-documents-page {
+    padding: 26px;
+  }
+
+  .my-documents-page .document-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .my-documents-page .documents-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .my-documents-page .search-box {
+    flex-basis: auto;
+    width: 100%;
+  }
+
+  .my-documents-page .toolbar-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .my-documents-page .toolbar-controls select {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 600px) {
+  .my-documents-page {
+    padding: 20px 14px;
+  }
+
+  .my-documents-page .documents-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 23px;
+  }
+
+  .my-documents-page .documents-header h1 {
+    font-size: 28px;
+  }
+
+  .my-documents-page .documents-header p {
+    max-width: 100%;
+    font-size: 12px;
+  }
+
+  .my-documents-page .upload-document-btn {
+    width: 100%;
+  }
+
+  .my-documents-page .document-stats {
+    gap: 11px;
+    margin-bottom: 20px;
+  }
+
+  .my-documents-page .stat-card {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+    padding: 15px;
+  }
+
+  .my-documents-page .stat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    font-size: 20px;
+  }
+
+  .my-documents-page .stat-card > div:last-child {
+    gap: 5px;
+  }
+
+  .my-documents-page .stat-card > div:last-child span {
+    font-size: 10px;
+  }
+
+  .my-documents-page .stat-card strong {
+    font-size: 23px;
+  }
+
+  .my-documents-page .documents-toolbar {
+    gap: 12px;
+    padding: 13px;
+    margin-bottom: 15px;
+  }
+
+  .my-documents-page .toolbar-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .my-documents-page .toolbar-controls select {
+    height: 41px;
+    padding-left: 9px;
+    padding-right: 22px;
+    font-size: 10px;
+  }
+
+  .my-documents-page .documents-empty {
+    min-height: 270px;
+    padding: 30px 17px;
+  }
+
+  .my-documents-page .documents-empty h2 {
+    font-size: 19px;
+  }
+
+  .my-documents-page .documents-error {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .my-documents-page .documents-footer {
+    justify-content: flex-start;
+  }
+}
+
+/* ---------- Very Small Phones ---------- */
+
+@media (max-width: 360px) {
+  .my-documents-page {
+    padding: 16px 10px;
+  }
+
+  .my-documents-page .documents-header h1 {
+    font-size: 25px;
+  }
+
+  .my-documents-page .stat-card {
+    padding: 11px;
+  }
+
+  .my-documents-page .stat-card strong {
+    font-size: 20px;
+  }
+
+  .my-documents-page .toolbar-controls {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Reduced Motion Accessibility ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .my-documents-page *,
+  .my-documents-page *::before,
+  .my-documents-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

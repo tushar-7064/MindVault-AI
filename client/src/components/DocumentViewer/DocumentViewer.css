@@ -1,0 +1,248 @@
+.document-viewer-card {
+  background: #08192e;
+
+  border: 1px solid rgba(100, 155, 200, 0.2);
+
+  border-radius: 11px;
+
+  overflow: hidden;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.document-header {
+  padding: 13px 15px 10px;
+}
+
+.document-header h2 {
+  margin: 0 0 6px;
+
+  color: #edf4fc;
+
+  font-size: 15px;
+
+  font-weight: 500;
+}
+
+.document-header p {
+  margin: 0;
+
+  color: #6f8197;
+
+  font-size: 10px;
+}
+
+.viewer-toolbar {
+  height: 38px;
+
+  border-top: 1px solid rgba(100, 155, 200, 0.12);
+  border-bottom: 1px solid rgba(100, 155, 200, 0.12);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 13px;
+
+  color: #8191a5;
+
+  font-size: 10px;
+}
+
+.viewer-actions {
+  display: flex;
+
+  gap: 17px;
+}
+
+.viewer-actions button {
+  border: none;
+
+  background: transparent;
+
+  color: #71849a;
+
+  cursor: pointer;
+}
+
+.viewer-actions button:hover {
+  color: #2cdcff;
+}
+
+.document-pages {
+  min-height: 380px;
+
+  background: #07182c;
+
+  padding: 30px;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 10px;
+
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+.fake-page {
+  background: #f7f8fa;
+
+  min-height: 190px;
+
+  padding: 13px;
+
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.35);
+
+  color: #252a30;
+
+  overflow: hidden;
+}
+
+.page-heading {
+  font-size: 8px;
+
+  font-weight: 700;
+
+  border-bottom: 1px solid #d5d9dd;
+
+  padding-bottom: 5px;
+
+  margin-bottom: 9px;
+}
+
+.fake-chart {
+  height: 65px;
+
+  border: 1px solid #dce1e5;
+
+  margin-bottom: 9px;
+
+  padding: 5px;
+}
+
+.chart-bars {
+  height: 100%;
+
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-around;
+}
+
+.chart-bars span {
+  width: 9%;
+
+  background: #3aa9ad;
+}
+
+.fake-lines {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.fake-lines i {
+  height: 3px;
+
+  background: #d8dde2;
+
+  border-radius: 3px;
+
+  display: block;
+}
+
+.fake-lines i:nth-child(2n) {
+  width: 82%;
+}
+
+.fake-title-line {
+  height: 8px;
+
+  width: 60%;
+
+  background: #aeb7bf;
+
+  margin-bottom: 15px;
+}
+
+.fake-box {
+  height: 60px;
+
+  margin-top: 12px;
+
+  background: linear-gradient(135deg, #d9e1e6, #f0f2f4);
+}
+
+.fake-table {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 3px;
+
+  margin-bottom: 12px;
+}
+
+.fake-table div {
+  height: 17px;
+
+  background: #dce3e8;
+}
+
+.architecture {
+  height: 70px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 7px;
+
+  font-size: 7px;
+}
+
+.architecture span {
+  padding: 7px;
+
+  border: 1px solid #aebcc7;
+
+  border-radius: 4px;
+}
+
+.viewer-pagination {
+  height: 35px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 15px;
+
+  color: #7c8da2;
+
+  font-size: 10px;
+}
+
+.viewer-pagination button {
+  border: none;
+
+  background: transparent;
+
+  color: #7c8da2;
+
+  cursor: pointer;
+}
+
+.viewer-pagination button:hover {
+  color: #2edbff;
+}
