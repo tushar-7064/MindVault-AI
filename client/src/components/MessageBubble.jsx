@@ -1,5 +1,7 @@
+
 import { Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
+import remarkBreaks from "remark-breaks";
 import EditPreview from "./EditPreview";
 import { useSpeechSynthesis } from "../hooks/useSpeech";
 import { getActiveChatId } from "../utils/chatSession";
@@ -59,7 +61,9 @@ export default function MessageBubble({ message, conversationId }) {
       <div className="message__content">
         <div className="message__bubble">
           {message.content ? (
-            <ReactMarkdown>{message.content}</ReactMarkdown>
+            <ReactMarkdown remarkPlugins={[remarkBreaks]}>
+              {message.content}
+            </ReactMarkdown>
           ) : message.streaming ? (
             <span className="streaming-cursor" />
           ) : null}
